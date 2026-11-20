@@ -32,7 +32,7 @@ Syx.UseUnregister("FunctionalBlock/MyTerminal");
 
 ## Fixed screens (1.3, players)
 
-A mod hands over the content of a block's screen as lines. Syntrix draws it in one board style within 150 m, only when the content changed, and removes the screen settings of the block from the K menu. Use it for status boards of stations.
+A mod hands over the content of a block's screen as lines. Syntrix draws it in one board style within 150 m, only when the content changed, and removes the screen settings from the K menu of the blocks it draws on (since 1.5 only those whose content is not empty, so other blocks of the type keep them). Use it for status boards of stations.
 
 ```csharp
 Syx.ScreenRegister("FunctionalBlock/MyTerminal", 0, entityId =>
