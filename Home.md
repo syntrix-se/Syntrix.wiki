@@ -1,11 +1,14 @@
-Syntrix gives Space Engineers mods shared services (network, block settings, terminal controls and properties, chat commands, events between machines, world settings, localized notifications, files and logs) and a UI service with everything the Rich HUD client offers (windows, controls, HUD spaces, custom drawing, Rich HUD terminal pages). Mods dock at runtime through one file, `Api/SyntrixApi.cs`; mods with a UI add the three `Api/SyntrixUi*.cs` files.
+Syntrix gives Space Engineers mods shared services: network, block settings, terminal controls and properties, chat commands, events between machines, world settings, localized notifications, files and logs, windows and screen overlays, an F action, grid storage, fixed block screens, admin-only blocks, price requests, block lights, short sounds and an in-game wiki. Mods dock at runtime through one file, `Api/SyntrixApi.cs`; mods with windows add `Api/SyntrixGui.cs`.
 
-Version 1.1.0 (API version 2). Syntrix needs **Rich HUD Master** (Workshop 1965654081) in the world.
+Version 1.3.0 (API version 4). Syntrix needs no other mod. Rich HUD has been gone since 1.2 (see [[UI]]).
 
 - [[Getting Started]]: dock your first mod
-- [[Services]]: every service with examples
-- [[UI]]: windows, controls, HUD spaces, drawing and terminal pages
-- [[Docking and Versions]]: how docking works, compatibility rules, load order
+- [[Services]]: network, block settings, terminal controls, chat, events, settings, notifications, helpers
+- [[UI]]: windows and overlays (1.2 and newer)
+- [[Block Features]]: F action, fixed screens, admin-only blocks, block lights, short sounds (1.2 and 1.3)
+- [[Grids and Prices]]: grid storage and price requests (1.3)
+- [[Ingame Wiki]]: the in-game wiki, F11 (1.2)
+- [[Docking and Versions]]: how docking works, version rule, compatibility, load order
 - [[Troubleshooting]]: log lines and common mistakes
 
-Source, example mod and license: the repository's README.
+Source, example mod and license: the repository's README and CHANGELOG.

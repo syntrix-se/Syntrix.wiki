@@ -1,0 +1,89 @@
+# Block features
+
+Services for blocks and their screens. All endpoints are reached through the dock file `Api/SyntrixApi.cs`; the calls do nothing without Syntrix. "Block key" is `TypeId/SubtypeId` without `MyObjectBuilder_`, e.g. `FunctionalBlock/MyTerminal`.
+
+## F action (1.2, use object since 1.3)
+
+A block gets its own F action; K still opens the Vanilla terminal. Without a registered action F opens the terminal of the block. Players only.
+
+```csharp
+Syx.UseRegister("FunctionalBlock/MyTerminal", "MyMod_UseHint", (entityId, action) => OpenWindow(entityId));
+Syx.UseUnregister("FunctionalBlock/MyTerminal");
+```
+
+- `hintKey` is a text key for the hint shown while aiming at the block (`{0}` is the key); `null` shows "Use".
+- The handler runs on the player who pressed F.
+- The block needs the use object that Syntrix ships. Since 1.3 you need no own definition of it; add one component to the block's entity container:
+
+```xml
+<EntityContainers>
+  <Container>
+    <Id><TypeId>FunctionalBlock</TypeId><SubtypeId>MyTerminal</SubtypeId></Id>
+    <DefaultComponents>
+      <Component BuilderType="MyObjectBuilder_UseObjectsComponent" SubtypeId="SyntrixUse" ForceCreate="true" />
+    </DefaultComponents>
+  </Container>
+</EntityContainers>
+```
+
+`SyntrixUse` is a `UseObjectsComponent` with `LoadFromModel` and `UseObjectTypeOverride` `syntrix`, so it works for every mod. See `Examples/ExampleMod/Data/EntityComponents_SyntrixExample.sbc`.
+
+## Fixed screens (1.3, players)
+
+A mod hands over the content of a block's screen as lines. Syntrix draws it in one board style within 150 m, only when the content changed, and removes the screen settings of the block from the K menu. Use it for status boards of stations.
+
+```csharp
+Syx.ScreenRegister("FunctionalBlock/MyTerminal", 0, entityId =>
+{
+    return SyntrixApi.ScreenTitle("Danger", "My station")
+         + SyntrixApi.ScreenLine('N', "Hangar 1")
+         + SyntrixApi.ScreenLine('V', "3 of 5 slots free")
+         + SyntrixApi.ScreenLine('H', "Press {F} to open");
+});
+Syx.ScreenRefresh(entityId);   // draw again at the next pass
+```
+
+- `surface` is the screen index of the block (0 = first). The function is called about every 100 frames for each such block within 150 m; `null` or `""` leaves the screen as it is. A `null` function removes the registration.
+- Line kinds: `A` alarm bar, `N` name, `S` small, `V` value, `H` hint (bullet), `F` foot (bottom line), `G` gap. `{F}` in a text becomes the key of the use control. `ScreenTitle(symbol, text)` makes the title line with an optional LCD texture subtype as symbol.
+- May be called before Syntrix is ready.
+
+## Admin-only blocks (1.3)
+
+Block types that only admins may build: they show in the G menu only while the local player is admin, and the server razes such a block when a player without admin rank starts to build it or welds it from a projection (blocks placed finished, of NPCs or in prefabs stay). The player gets your notice.
+
+```csharp
+Syx.AdminBlockRegister("FunctionalBlock/MyStation", "MyMod_AdminOnly", "Only admins may build this.");
+Syx.AdminBlockUnregister("FunctionalBlock/MyStation");
+```
+
+Call it on every machine (server and players). Only the mod that registered a block type can remove the rule.
+
+## Block lights (1.3)
+
+The server sets colour, brightness and blinking of an emissive part of a block, for status lights. Syntrix keeps the state, sends it to every player (also to players who join later) and paints it again within 300 m whenever the game repaints the block (on, off, damage). The state is not saved: set it again after a restart.
+
+```csharp
+Syx.LightsSet(door.EntityId, null, Color.Red, 1f, 1.0f);   // part null = "Emissive"; blink period in seconds, 0 = steady
+Syx.LightsClear(door.EntityId, null);                      // give the part (null = all set by mods) back to the game
+```
+
+On a player, `LightsSet` changes only that player's view.
+
+## Short sounds (1.3)
+
+The server plays a short sound for the players within a radius (1 to 200 m; at most 32 at the same time). Cue names as in `Audio.sbc` without `Arc`/`Real`, e.g. `HudUnable`. Loops belong in a sound block.
+
+```csharp
+Syx.SoundPlay(block.EntityId, "HudUnable", 30);               // follows the block
+Syx.SoundPlayAt(position, "SoundBlockAlert2", 50);            // at a place
+```
+
+On a player the sound plays only there.
+
+## Near players (1.3)
+
+Helpers in the dock file without endpoint:
+
+- `Syx.NotifyNear(position, radius, textKey, fallback, args)`: like `Notify`, to every player whose character is within the radius, each in their language.
+- `SyntrixApi.PlayersNear(position, radius)` and `SyntrixApi.PlayersIn(box, bodyRadius)`: players near a place or inside an oriented box.
+- `SyntrixControls<T>.Combo(...)` with a function that returns the entries per block, plus `SyntrixControls<T>.CurrentBlock`.

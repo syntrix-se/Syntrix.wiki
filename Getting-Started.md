@@ -1,7 +1,7 @@
 # Getting Started
 
-1. Subscribe to Syntrix in the Steam Workshop. In your mod's Workshop page add Syntrix under **Required items** so players and servers get it automatically. Syntrix itself requires **Rich HUD Master** (Workshop 1965654081); it comes along as a dependency.
-2. Copy `Api/SyntrixApi.cs` from the repository into your script folder, e.g. `Data/Scripts/MyMod/SyntrixApi.cs`. Do not change it; update it by copying a newer one. For windows, HUD elements or Rich HUD terminal pages also copy `Api/SyntrixUi.cs`, `Api/SyntrixUi.Controls.cs` and `Api/SyntrixUi.Terminal.cs` (always the three together, see [[UI]]).
+1. Subscribe to Syntrix in the Steam Workshop. In your mod's Workshop page add Syntrix under **Required items** so players and servers get it automatically. Syntrix needs no other mod.
+2. Copy `Api/SyntrixApi.cs` from the repository into your script folder, e.g. `Data/Scripts/MyMod/SyntrixApi.cs`. Do not change it; update it by copying a newer one. For windows and screen overlays also copy `Api/SyntrixGui.cs` (see [[UI]]).
 3. Create one `SyntrixApi` in your session component:
 
 ```csharp
@@ -32,7 +32,9 @@ public class MySession : MySessionComponentBase
 
 4. Start a world with your mod and Syntrix, type `/syntrix` in chat: your mod is listed as docked.
 
-The repository's `Examples/ExampleMod` uses every service once, including a window with a drop-down, a tree and a progress bar, and a Rich HUD terminal page.
+The repository's `Examples/ExampleMod` uses every service once, including a window and a block with an F action (use object `SyntrixUse`, see [[Block Features]]).
+
+Always copy the dock file of the Syntrix version you build against, and use the newest one when you want new services: [[Docking and Versions]] explains which files work with which Syntrix.
 
 ## Rules of thumb
 

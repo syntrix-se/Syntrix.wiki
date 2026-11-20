@@ -1,6 +1,6 @@
 # Services
 
-Registrations (net channels, block change handlers, chat commands, event subscriptions, settings) may be made right after `Syx.Load`: the dock file keeps them and hands them over when Syntrix is ready. Everything that sends works after `OnReady`. Windows, controls and terminal pages are on their own page: [[UI]].
+Registrations (net channels, block change handlers, chat commands, event subscriptions, settings) may be made right after `Syx.Load`: the dock file keeps them and hands them over when Syntrix is ready. Everything that sends works after `OnReady`. Windows are on their own page: [[UI]]; F action, fixed screens, admin-only blocks, lights and sounds on [[Block Features]]; grid storage and prices on [[Grids and Prices]]; the in-game wiki on [[Ingame Wiki]].
 
 ## Network
 
@@ -137,5 +137,6 @@ Syx.Notify(0, "MyMod_Alarm", "Alarm in {0}", new[] { SyntrixApi.TextArg("MyMod_S
 ## Helpers in the dock file
 
 - `SyntrixFiles.ReadWorld`, `WriteWorld`, `ExistsWorld`, `DeleteWorld`, `ReadLocal`, `WriteLocal`: text files in your mod's world storage or in the local storage of this computer. They never throw; a missing file reads as `null`.
+- `Syx.NotifyNear`, `SyntrixApi.PlayersNear`, `SyntrixApi.PlayersIn` (1.3): see [[Block Features]].
 - `SyntrixText.Get(key, fallback)`, `SyntrixText.Format(key, fallback, args)`, `SyntrixText.Id(key)`
 - `new SyntrixLog("MyMod")` with `Info`, `Warn`, `Error`, `Dbg` (when `Debug` is true); `new SyntrixLog("MyMod", "MyMod.log")` also writes every line with the time into that file in local storage, call `Close()` in `UnloadData`.
