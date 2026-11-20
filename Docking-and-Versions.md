@@ -18,16 +18,17 @@ The window dock file (`SyntrixGui.cs`) uses the same connection: it takes its en
 
 | Syntrix | API version | Dock files | New |
 |---|---|---|---|
+| 1.4.0 | 5 | `SyntrixApi.cs`; optional `SyntrixGui.cs` | reputation service (`Rep*`, `/syxrep`) |
 | 1.3.0 | 4 | `SyntrixApi.cs`; optional `SyntrixGui.cs` | `SyntrixUse`, grid storage, fixed screens, admin-only blocks, price requests, block lights, short sounds |
 | 1.2.x | 3 | `SyntrixApi.cs`; optional `SyntrixGui.cs` | windows without Rich HUD, F action, in-game wiki |
 | 1.1.0 | 2 | `SyntrixApi.cs`; optional `SyntrixUi.cs`, `SyntrixUi.Controls.cs`, `SyntrixUi.Terminal.cs` | Rich HUD UI service |
 | 1.0.0 | 1 | `SyntrixApi.cs` | |
 
-Syntrix 1.3.0 accepts dock files of API version 1 to 4. A mod with an older dock file keeps working unchanged; copy the new file to use the new services.
+Syntrix 1.4.0 accepts dock files of API version 1 to 5. A mod with an older dock file keeps working unchanged; copy the new file to use the new services.
 
 ### The version rule
 
-The version has three numbers, `major.minor.fix`, and the API version is always the **middle number plus one** (1.0 = API 1, 1.1 = API 2, 1.2 = API 3, 1.3 = API 4).
+The version has three numbers, `major.minor.fix`, and the API version is always the **middle number plus one** (1.0 = API 1, 1.1 = API 2, 1.2 = API 3, 1.3 = API 4, 1.4 = API 5).
 
 - New endpoints only come with a new middle number; then the API version goes up by one.
 - Bug fixes change only the last number. The API version stays, so dock files stay valid and nothing needs copying (1.2.1 and 1.2.2 are API 3).
@@ -48,7 +49,7 @@ Syntrix 1.2 no longer ships the Rich HUD client and no longer needs Rich HUD Mas
 
 ## Server and players
 
-`SendModMessage` works only inside one process. Syntrix runs on the dedicated server and on every player; each side docks on its own. On a dedicated server there are no terminal, HUD, UI or chat parts; the window service reports `State == -1` there. Grid storage, block lights, sounds and the admin-only rule work on the server; windows, fixed screens, the F action and the wiki on players.
+`SendModMessage` works only inside one process. Syntrix runs on the dedicated server and on every player; each side docks on its own. On a dedicated server there are no terminal, HUD, UI or chat parts; the window service reports `State == -1` there. Grid storage, block lights, sounds, the admin-only rule and changes of reputation work on the server; reading reputation works on both; windows, fixed screens, the F action and the wiki on players.
 
 ## Without Syntrix
 

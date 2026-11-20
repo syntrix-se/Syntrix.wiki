@@ -32,7 +32,7 @@ public class MySession : MySessionComponentBase
 
 4. Start a world with your mod and Syntrix, type `/syntrix` in chat: your mod is listed as docked.
 
-The repository's `Examples/ExampleMod` uses every service once, including a window and a block with an F action (use object `SyntrixUse`, see [[Block Features]]).
+The repository's `Examples/ExampleMod` uses every service once, including a window, a block with an F action and a reputation change handler (use object `SyntrixUse`, see [[Block Features]]).
 
 Always copy the dock file of the Syntrix version you build against, and use the newest one when you want new services: [[Docking and Versions]] explains which files work with which Syntrix.
 

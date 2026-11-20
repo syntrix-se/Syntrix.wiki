@@ -1,6 +1,6 @@
 # Services
 
-Registrations (net channels, block change handlers, chat commands, event subscriptions, settings) may be made right after `Syx.Load`: the dock file keeps them and hands them over when Syntrix is ready. Everything that sends works after `OnReady`. Windows are on their own page: [[UI]]; F action, fixed screens, admin-only blocks, lights and sounds on [[Block Features]]; grid storage and prices on [[Grids and Prices]]; the in-game wiki on [[Ingame Wiki]].
+Registrations (net channels, block change handlers, chat commands, event subscriptions, settings) may be made right after `Syx.Load`: the dock file keeps them and hands them over when Syntrix is ready. Everything that sends works after `OnReady`. Windows are on their own page: [[UI]]; F action, fixed screens, admin-only blocks, lights and sounds on [[Block Features]]; grid storage and prices on [[Grids and Prices]]; reputation on [[Reputation]]; the in-game wiki on [[Ingame Wiki]].
 
 ## Network
 

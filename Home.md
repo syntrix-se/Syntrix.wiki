@@ -1,12 +1,13 @@
-Syntrix gives Space Engineers mods shared services: network, block settings, terminal controls and properties, chat commands, events between machines, world settings, localized notifications, files and logs, windows and screen overlays, an F action, grid storage, fixed block screens, admin-only blocks, price requests, block lights, short sounds and an in-game wiki. Mods dock at runtime through one file, `Api/SyntrixApi.cs`; mods with windows add `Api/SyntrixGui.cs`.
+Syntrix gives Space Engineers mods shared services: network, block settings, terminal controls and properties, chat commands, events between machines, world settings, localized notifications, files and logs, windows and screen overlays, an F action, grid storage, fixed block screens, admin-only blocks, price requests, block lights, short sounds, reputation of players with factions and an in-game wiki. Mods dock at runtime through one file, `Api/SyntrixApi.cs`; mods with windows add `Api/SyntrixGui.cs`.
 
-Version 1.3.0 (API version 4). Syntrix needs no other mod. Rich HUD has been gone since 1.2 (see [[UI]]).
+Version 1.4.0 (API version 5). Syntrix needs no other mod. Rich HUD has been gone since 1.2 (see [[UI]]).
 
 - [[Getting Started]]: dock your first mod
 - [[Services]]: network, block settings, terminal controls, chat, events, settings, notifications, helpers
 - [[UI]]: windows and overlays (1.2 and newer)
 - [[Block Features]]: F action, fixed screens, admin-only blocks, block lights, short sounds (1.2 and 1.3)
 - [[Grids and Prices]]: grid storage and price requests (1.3)
+- [[Reputation]]: reputation of players with factions, tiers, limits, links (1.4)
 - [[Ingame Wiki]]: the in-game wiki, F11 (1.2)
 - [[Docking and Versions]]: how docking works, version rule, compatibility, load order
 - [[Troubleshooting]]: log lines and common mistakes

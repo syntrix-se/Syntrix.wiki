@@ -4,7 +4,7 @@ Syntrix writes lines starting with `Syntrix:` into the game log (`SpaceEngineers
 
 | Log line | Meaning |
 |---|---|
-| `Syntrix 1.3.0 (API 4) started, server` | Syntrix runs (`client with player` on a player). |
+| `Syntrix 1.4.0 (API 5) started, server` | Syntrix runs (`client with player` on a player). |
 | `Docked: MyMod (dock file version 4)` | Your mod docked. |
 | `MyMod asks for the Rich HUD UI service (Ui.*, API 2). Since Syntrix 1.2 it is not part of Syntrix ...` | The mod still uses the old Rich HUD endpoints (API 2), which do nothing now. It needs the window service of 1.2 or newer, or the module `Syntrix.RichHud`. |
 | `MyMod: MyMod needs the Syntrix framework mod, which is not loaded.` | Syntrix is missing from the mod list. |
@@ -12,6 +12,7 @@ Syntrix writes lines starting with `Syntrix:` into the game log (`SpaceEngineers
 | `Another Syntrix copy ... stays inactive.` | Two copies are loaded; the newer runs. Harmless. |
 | `Net channel 'X' of A is already used by B` | Two mods use the same channel name. Prefix with your mod name. |
 | `Chat command /x of A is already used by B` | Choose another command. |
+| `Reputation definitions of A ignored, B defines them.` | Two mods define the reputation; only the first one (the faction mod) may. The other mod only changes and reads values. |
 | `settings 'X' of A have N characters, more than ...` | The settings text is too long; keep it below 50,000 characters. |
 
 ## Common mistakes
@@ -27,4 +28,6 @@ Syntrix writes lines starting with `Syntrix:` into the game log (`SpaceEngineers
 - **Admin-only block can still be built:** the rule is registered only on one machine; call `AdminBlockRegister` on the server and on every player. Blocks placed finished, of NPCs or in prefabs are never razed.
 - **`GridsSpawn` returns -2 (`GridBlocked`):** a grid or a character is in the place; check with `GridsFits` first. -3 means the call was not made on the server.
 - **`PriceAsk` returns -1:** no price giver for that service name, or it answered -1. Use your own price then.
+- **`RepGet` returns `int.MinValue`:** the faction tag does not exist in the world (factions come from `Factions.sbc` or the game) or Syntrix is missing.
+- **Terminal or turrets show other tiers than your mod:** the game's economy definition still has the vanilla scale; the faction mod ships `MySessionComponentEconomyDefinition` with the same range as `RepDefineScale` (see [[Reputation]]).
 - **Block lights are gone after a restart:** the state is not saved; set it again when the block loads.
