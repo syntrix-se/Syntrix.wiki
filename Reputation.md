@@ -80,6 +80,19 @@ Raised on the server and on the player's own machine, for changes by mods, by th
 
 F and K at blocks with the use object `SyntrixUse` stay closed for a player when the block's faction does not trade with them (goods level 0, `tradeFrom` counts). The player sees `Syntrix_Rep_Refused` ("{0} refuses you access: your reputation is too low."). Members and factions without a definition are not affected. See [[Block Features]].
 
+## Gate and price (1.5)
+
+The same gate works for any block type, also Vanilla blocks without `SyntrixUse` (stores, for example): K and F close for a player below the lowest goods level.
+
+```csharp
+Syx.RepGateType("MyObjectBuilder_StoreBlock", 1);   // all machines: every store needs goods level 1
+Syx.RepGateBlock(store.EntityId, 2);                // server: this store needs level 2
+bool refused = Syx.RepRefuses(store.EntityId, identityId);
+long price   = Syx.RepPrice(identityId, "ABC", 500, true);   // player buys: minus the trade percent
+```
+
+A block's own level wins over its type's; without either the level is 1.
+
 ## Chat command (admins)
 
 ```
