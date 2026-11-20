@@ -30,15 +30,15 @@ One mod gives prices for a service name, other mods ask. Without a price giver t
 
 ```csharp
 // the economy mod (usually on the server)
-Syx.PriceRegister("Hangar.Store", (service, description) => 1000L);   // return -1 for "no price"
+Syx.PriceRegister("Npc.Repair", (service, description) => 1000L);   // return -1 for "no price"
 
-// the hangar mod
+// the NPC mod
 string description = SyntrixApi.PriceLine("station", stationId.ToString())
                    + SyntrixApi.PriceLine("blocks", "812");
-long price = Syx.PriceAsk("Hangar.Store", description);   // -1: use your own price
-bool hasGiver = Syx.PriceHas("Hangar.Store");
+long price = Syx.PriceAsk("Npc.Repair", description);   // -1: use your own price
+bool hasGiver = Syx.PriceHas("Npc.Repair");
 ```
 
 - A description is lines `key=value`. Common keys: `station` (entity id), `faction` (tag), `player` (identity id), `blocks` (count), `item:TypeId/SubtypeId` (amount), `block:TypeId/SubtypeId` (count).
-- Service names are free; the Syntrix mods use `Hangar.Store`, `Npc.Repair`, `Npc.RepairFull`, `Npc.Recycle` and `Npc.Store`. Prefix yours with your mod name.
+- Service names are free; the Syntrix mods use `Npc.Repair`, `Npc.RepairFull`, `Npc.Recycle`, `Npc.Store` and `Npc.BaseBuy`. Prefix yours with your mod name.
 - A `null` giver removes the registration. May be called before Syntrix is ready.
