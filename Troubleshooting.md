@@ -4,7 +4,7 @@ Syntrix writes lines starting with `Syntrix:` into the game log (`SpaceEngineers
 
 | Log line | Meaning |
 |---|---|
-| `Syntrix 1.4.0 (API 5) started, server` | Syntrix runs (`client with player` on a player). |
+| `Syntrix 1.4.1 (API 5) started, server` | Syntrix runs (`client with player` on a player). |
 | `Docked: MyMod (dock file version 4)` | Your mod docked. |
 | `MyMod asks for the Rich HUD UI service (Ui.*, API 2). Since Syntrix 1.2 it is not part of Syntrix ...` | The mod still uses the old Rich HUD endpoints (API 2), which do nothing now. It needs the window service of 1.2 or newer, or the module `Syntrix.RichHud`. |
 | `MyMod: MyMod needs the Syntrix framework mod, which is not loaded.` | Syntrix is missing from the mod list. |
@@ -30,4 +30,5 @@ Syntrix writes lines starting with `Syntrix:` into the game log (`SpaceEngineers
 - **`PriceAsk` returns -1:** no price giver for that service name, or it answered -1. Use your own price then.
 - **`RepGet` returns `int.MinValue`:** the faction tag does not exist in the world (factions come from `Factions.sbc` or the game) or Syntrix is missing.
 - **Terminal or turrets show other tiers than your mod:** the game's economy definition still has the vanilla scale; the faction mod ships `MySessionComponentEconomyDefinition` with the same range as `RepDefineScale` (see [[Reputation]]).
+- **F or K does nothing at an NPC block, a red notice says the faction refuses you:** your reputation with the block's faction is in a tier without trade (1.4.1, see [[Reputation]]). Raise it, e.g. `/syxrep set <TAG> <value>` as admin.
 - **Block lights are gone after a restart:** the state is not saved; set it again when the block loads.

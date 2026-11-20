@@ -76,6 +76,10 @@ Syx.RepOnChanged((identity, tag, oldValue, newValue, reason) => { ... });
 
 Raised on the server and on the player's own machine, for changes by mods, by the game (reason `Game.` plus the game's reason) and by the recovery (reason `Syntrix.Recovery`).
 
+## Use objects (1.4.1)
+
+F and K at blocks with the use object `SyntrixUse` stay closed for a player when the block's faction does not trade with them (goods level 0, `tradeFrom` counts). The player sees `Syntrix_Rep_Refused` ("{0} refuses you access: your reputation is too low."). Members and factions without a definition are not affected. See [[Block Features]].
+
 ## Chat command (admins)
 
 ```

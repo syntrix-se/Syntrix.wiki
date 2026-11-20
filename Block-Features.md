@@ -26,6 +26,8 @@ Syx.UseUnregister("FunctionalBlock/MyTerminal");
 </EntityContainers>
 ```
 
+**Reputation (1.4.1):** if the block belongs to a faction with reputation rules (see [[Reputation]]) and that faction does not trade with the player (goods level 0), F and K stay closed and the player sees the notice `Syntrix_Rep_Refused`. Members of the faction and factions without rules are not affected. Your handler is not called then, so you need no check of your own.
+
 `SyntrixUse` is a `UseObjectsComponent` with `LoadFromModel` and `UseObjectTypeOverride` `syntrix`, so it works for every mod. See `Examples/ExampleMod/Data/EntityComponents_SyntrixExample.sbc`.
 
 ## Fixed screens (1.3, players)
