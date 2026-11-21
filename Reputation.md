@@ -93,6 +93,8 @@ long price   = Syx.RepPrice(identityId, "ABC", 500, true);   // player buys: min
 
 A block's own level wins over its type's; without either the level is 1.
 
+The Vanilla store window is no terminal, so a mod cannot close it. Stores, vending machines and doors that shall follow the gate get the use object `SyntrixUse`. Syntrix then checks F first and hands the press on to the block's own Vanilla use point, see [[Block Features]].
+
 ## Chat command (admins)
 
 ```
