@@ -10,6 +10,7 @@ Version 1.5.0 (API version 6). Syntrix needs no other mod. Rich HUD has been gon
 - [[Reputation]]: reputation of players with factions, tiers, limits, links (1.4)
 - [[Accounts and Time]]: player and faction money, world date, local time of day (1.5)
 - [[AutoLCD]]: text screens filled without a programmable block, commands from other mods (1.5)
+- [[HUD values|HUD-Values]]: shared values on the player's machine that mods write and HUD mods read (1.5)
 - [[Ingame Wiki]]: the in-game wiki, F11 (1.2)
 - [[Docking and Versions]]: how docking works, version rule, compatibility, load order
 - [[Troubleshooting]]: log lines and common mistakes

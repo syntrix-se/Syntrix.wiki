@@ -40,5 +40,5 @@ bool night    = Syx.TimeIsNight(position);
 Syx.Subscribe(SyntrixApi.TimeNewDayEvent, payload => OnNewDay());   // server, once per world day
 ```
 
-- `Syntrix.Time.Hud` (`TimeHudEvent`) gives HUD mods the values of the player's place (local time, night, sun height, world year, day, hour, calendar and date).
+- The values of the player's place (local time, night, sun height, world year, day, hour, calendar and date) go into the [[HUD values|HUD-Values]].
 - In game: event controller events "time of day" and "day/night", the slider for the hour in the event controller, programmable block properties `Syx.LocalTime`, `Syx.Night`, `Syx.SunHeight`, `Syx.WorldTime`, `Syx.WorldYear`, `Syx.WorldDay`, `Syx.WorldHour`, `Syx.Calendar`, AutoLCD commands `WorldTime` and `LocalTime`, chat command `/syxtime`.
