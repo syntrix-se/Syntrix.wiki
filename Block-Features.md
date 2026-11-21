@@ -54,7 +54,7 @@ Syx.ScreenRefresh(entityId);   // draw again at the next pass
 
 ## Admin-only blocks (1.3)
 
-Block types that only admins may build: they show in the G menu only while the local player is admin, and the server razes such a block when a player without admin rank starts to build it or welds it from a projection (blocks placed finished, of NPCs or in prefabs stay). The player gets your notice.
+Block types that only admins may build: they show in the G menu and its search only while the local player is admin. Since 1.5 the server no longer razes such a block built by a player without admin rank; `noticeKey` and `fallback` have no effect.
 
 ```csharp
 Syx.AdminBlockRegister("FunctionalBlock/MyStation", "MyMod_AdminOnly", "Only admins may build this.");

@@ -25,7 +25,7 @@ Syntrix writes lines starting with `Syntrix:` into the game log (`SpaceEngineers
 - **New endpoint does nothing:** the running Syntrix is older than the dock file. `Syx.Has("Grids.Capture")` tells whether the endpoint exists; the version table is in [[Docking and Versions]].
 - **F opens the terminal instead of your action:** the block's entity container lacks the `SyntrixUse` component, or the block key in `UseRegister` is not `TypeId/SubtypeId` of the block (see [[Block Features]]).
 - **Fixed screen stays empty or the K menu still shows screen settings:** the block key or the surface index is wrong, or your function returns `null`/`""`.
-- **Admin-only block can still be built:** the rule is registered only on one machine; call `AdminBlockRegister` on the server and on every player. Blocks placed finished, of NPCs or in prefabs are never razed.
+- **Admin-only block shows for players:** the rule is registered only on one machine; call `AdminBlockRegister` on the server and on every player. Players without admin rank can still weld such a block from a projection; the rule only hides it in the G menu and its search.
 - **`GridsSpawn` returns -2 (`GridBlocked`):** a grid or a character is in the place; check with `GridsFits` first. -3 means the call was not made on the server.
 - **`PriceAsk` returns -1:** no price giver for that service name, or it answered -1. Use your own price then.
 - **`RepGet` returns `int.MinValue`:** the faction tag does not exist in the world (factions come from `Factions.sbc` or the game) or Syntrix is missing.

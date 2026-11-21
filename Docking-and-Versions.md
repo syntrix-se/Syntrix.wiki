@@ -51,7 +51,7 @@ Syntrix 1.2 no longer ships the Rich HUD client and no longer needs Rich HUD Mas
 
 ## Server and players
 
-`SendModMessage` works only inside one process. Syntrix runs on the dedicated server and on every player; each side docks on its own. On a dedicated server there are no terminal, HUD, UI or chat parts; the window service reports `State == -1` there. Grid storage, block lights, sounds, the admin-only rule and changes of reputation work on the server; reading reputation works on both; windows, fixed screens, the F action and the wiki on players.
+`SendModMessage` works only inside one process. Syntrix runs on the dedicated server and on every player; each side docks on its own. On a dedicated server there are no terminal, HUD, UI or chat parts; the window service reports `State == -1` there. Grid storage, block lights, sounds and changes of reputation work on the server; reading reputation works on both; windows, fixed screens, the F action, the wiki and the admin-only rule (G menu per admin rank) on players.
 
 ## Without Syntrix
 
