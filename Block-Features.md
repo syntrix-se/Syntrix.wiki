@@ -6,6 +6,8 @@ Services for blocks and their screens. All endpoints are reached through the doc
 
 A block gets its own F action; K still opens the Vanilla terminal. Without a registered action F opens the terminal of the block. Players only.
 
+Since 1.5 a block with `SyntrixUse` and no registered action keeps its Vanilla use points (store, vending machine buttons, door, conveyor port). Syntrix hands every press on to them after the reputation gate. The Vanilla use object is added once as a small detector inside the Syntrix one and is saved with the block.
+
 ```csharp
 Syx.UseRegister("FunctionalBlock/MyTerminal", "MyMod_UseHint", (entityId, action) => OpenWindow(entityId));
 Syx.UseUnregister("FunctionalBlock/MyTerminal");
