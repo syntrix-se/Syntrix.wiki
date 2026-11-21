@@ -18,7 +18,7 @@ The window dock file (`SyntrixGui.cs`) uses the same connection: it takes its en
 
 | Syntrix | API version | Dock files | New |
 |---|---|---|---|
-| 1.5.0 | 6 | `SyntrixApi.cs`; optional `SyntrixGui.cs` | accounts, reputation gate for any block type, `RepPrice`, `PriceChanged`, world clock, HUD values, AutoLCD |
+| 1.5.0 | 6 | `SyntrixApi.cs`; optional `SyntrixGui.cs` | accounts, reputation gate for any block type, `RepPrice`, `PriceChanged`, world clock, HUD values, supply, AutoLCD |
 | 1.4.1 | 5 | `SyntrixApi.cs`; optional `SyntrixGui.cs` | F and K stay closed where a faction does not trade with the player |
 | 1.4.0 | 5 | `SyntrixApi.cs`; optional `SyntrixGui.cs` | reputation service (`Rep*`, `/syxrep`) |
 | 1.3.0 | 4 | `SyntrixApi.cs`; optional `SyntrixGui.cs` | `SyntrixUse`, grid storage, fixed screens, admin-only blocks, price requests, block lights, short sounds |
