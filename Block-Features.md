@@ -54,7 +54,7 @@ Syx.ScreenRefresh(entityId);   // draw again at the next pass
 
 ## Admin-only blocks (1.3)
 
-Block types that only admins may build: they show in the G menu and its search only while the local player is admin. Since 1.5 the server no longer razes such a block built by a player without admin rank; `noticeKey` and `fallback` have no effect.
+Block types that only admins may build: they show in the G menu and its search only while the local player is admin and, in survival, has creative tools on (Alt+F10). Since 1.5 the server no longer razes such a block built by a player without admin rank; `noticeKey` and `fallback` have no effect.
 
 ```csharp
 Syx.AdminBlockRegister("FunctionalBlock/MyStation", "MyMod_AdminOnly", "Only admins may build this.");
@@ -65,7 +65,7 @@ Call it on every machine (server and players). Only the mod that registered a bl
 
 Block variant groups (1.5): a block that the game reaches as a variant of another block of its group stays hidden for admins too, so the group shows as one entry. Keep `GuiVisible` false and `Public` false in the definition; Syntrix sets both at runtime.
 
-G menu search (1.5): the search skips blocks with `Public` false but ignores `GuiVisible` and categories. So on a player machine Syntrix sets `Public` by the admin rank too; a dedicated server keeps it on, so admins can build. On a listen server the host's rank decides for the server part as well. In single player, creative tools off (Alt+F10) means no admin rank.
+G menu search (1.5): the search skips blocks with `Public` false but ignores `GuiVisible` and categories. So on a player machine Syntrix sets `Public` by the admin rank too; a dedicated server keeps it on, so admins can build. The game checks `Public` on building nowhere. In single player and for the host of a listen server the game always gives rank Owner; that is why creative tools count too. With research on and creative tools off, the game itself hides a category with no researched block, so the NPC category and the search then agree.
 
 ### G menu category NPC (1.5)
 
