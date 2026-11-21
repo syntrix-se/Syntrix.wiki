@@ -42,3 +42,21 @@ bool hasGiver = Syx.PriceHas("Npc.Repair");
 - A description is lines `key=value`. Common keys: `station` (entity id), `faction` (tag), `player` (identity id), `blocks` (count), `item:TypeId/SubtypeId` (amount), `block:TypeId/SubtypeId` (count).
 - Service names are free; the Syntrix mods use `Npc.Repair`, `Npc.RepairFull`, `Npc.Recycle`, `Npc.Store` and `Npc.BaseBuy`. Prefix yours with your mod name.
 - A `null` giver removes the registration. May be called before Syntrix is ready.
+
+### When prices change (1.5)
+
+A price giver that changes its prices (new stock, a new price table) tells the askers, and they ask again instead of keeping an old price.
+
+```csharp
+// the economy mod, after its prices for a service changed
+Syx.PriceChanged("Npc.Repair");
+
+// the asking mod
+Syx.Subscribe(SyntrixApi.PriceChangedEvent, payload =>
+{
+    if ((string)payload == "Npc.Repair") RefreshRepairPrice();   // ask again with PriceAsk
+});
+```
+
+- The event `Syntrix.Price.Changed` carries the service name and is raised on the machine where `PriceChanged` was called, usually the server.
+- An empty service name raises nothing.
