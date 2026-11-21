@@ -47,6 +47,7 @@ Syx.ScreenRefresh(entityId);   // draw again at the next pass
 
 - `surface` is the screen index of the block (0 = first). The function is called about every 100 frames for each such block within 150 m; `null` or `""` leaves the screen as it is. A `null` function removes the registration.
 - Line kinds: `A` alarm bar, `N` name, `S` small, `V` value, `H` hint (bullet), `F` foot (bottom line), `G` gap. `{F}` in a text becomes the key of the use control. `ScreenTitle(symbol, text)` makes the title line with an optional LCD texture subtype as symbol.
+- The board scales with the screen width. Since 1.5, a board whose lines do not fit the height is drawn smaller until they fit (e.g. the wide, low screen of the store block); boards that fit stay as they are.
 - May be called before Syntrix is ready.
 
 ## Admin-only blocks (1.3)
