@@ -65,7 +65,7 @@ Call it on every machine (server and players). Only the mod that registered a bl
 
 Block variant groups (1.5): a block that the game reaches as a variant of another block of its group stays hidden for admins too, so the group shows as one entry. Keep `GuiVisible` false and `Public` false in the definition; Syntrix sets both at runtime.
 
-The G menu text search finds blocks regardless of `GuiVisible` and of categories, so players can still find admin-only blocks there. The server razing is what keeps them out.
+G menu search (1.5): the search skips blocks with `Public` false but ignores `GuiVisible` and categories. So on a player machine Syntrix sets `Public` by the admin rank too; a dedicated server keeps it on, so admins can build. On a listen server the host's rank decides for the server part as well. In single player, creative tools off (Alt+F10) means no admin rank.
 
 ### G menu category NPC (1.5)
 
