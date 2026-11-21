@@ -63,6 +63,29 @@ Syx.AdminBlockUnregister("FunctionalBlock/MyStation");
 
 Call it on every machine (server and players). Only the mod that registered a block type can remove the rule.
 
+Block variant groups (1.5): a block that the game reaches as a variant of another block of its group stays hidden for admins too, so the group shows as one entry. Keep `GuiVisible` false and `Public` false in the definition; Syntrix sets both at runtime.
+
+The G menu text search finds blocks regardless of `GuiVisible` and of categories, so players can still find admin-only blocks there. The server razing is what keeps them out.
+
+### G menu category NPC (1.5)
+
+Syntrix defines the G menu category `NPC` (`Data/BlockCategories_Syntrix.sbc`, Name `SyxNpc`) with `AvailableInSurvival` false: in survival the game shows it to admins only. Put your NPC blocks there and in no other category. The game merges categories with the same Name, and the first one that loads keeps its settings, so repeat `DisplayName` and `AvailableInSurvival` exactly as here:
+
+```xml
+<Category xsi:type="MyObjectBuilder_GuiBlockCategoryDefinition">
+  <Id>
+    <TypeId>GuiBlockCategoryDefinition</TypeId>
+    <SubtypeId />
+  </Id>
+  <DisplayName>NPC</DisplayName>
+  <AvailableInSurvival>false</AvailableInSurvival>
+  <Name>SyxNpc</Name>
+  <ItemIds>
+    <string>FunctionalBlock/MyNpcStation</string>
+  </ItemIds>
+</Category>
+```
+
 ## Block lights (1.3)
 
 The server sets colour, brightness and blinking of an emissive part of a block, for status lights. Syntrix keeps the state, sends it to every player (also to players who join later) and paints it again within 300 m whenever the game repaints the block (on, off, damage). The state is not saved: set it again after a restart.

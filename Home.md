@@ -5,7 +5,7 @@ Version 1.5.0 (API version 6). Syntrix needs no other mod. Rich HUD has been gon
 - [[Getting Started]]: dock your first mod
 - [[Services]]: network, block settings, terminal controls, chat, events, settings, notifications, helpers
 - [[UI]]: windows and overlays (1.2 and newer)
-- [[Block Features]]: F action, fixed screens, admin-only blocks, block lights, short sounds (1.2 and 1.3)
+- [[Block Features]]: F action, fixed screens, admin-only blocks and the NPC category, block lights, short sounds (1.2, 1.3 and 1.5)
 - [[Grids and Prices]]: grid storage and price requests (1.3)
 - [[Reputation]]: reputation of players with factions, tiers, limits, links (1.4)
 - [[Accounts and Time]]: player and faction money, world date, local time of day (1.5)
