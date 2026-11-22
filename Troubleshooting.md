@@ -18,6 +18,7 @@ Syntrix writes lines starting with `Syntrix:` into the game log (`SpaceEngineers
 ## Common mistakes
 
 - **Vanilla terminal controls missing:** controls were added in `LoadData` with `AddControl`. Describe them with `SyntrixControls<T>` instead.
+- **K menu of every block of a type is empty:** a mod called `GetActions`, `GetControls` or `AddControl` for that type before the game made the type's controls with its first block (players joining a server get their grids later). Wait for the first block of the type, or use `SyntrixControls<T>`. Syntrix itself did this for programmable blocks until 1.5.1.
 - **Toolbar action or script property does nothing on a dedicated server:** call `SyntrixControls<T>.EnsureCreated()` from the block's game logic.
 - **Setting changes on the player but not on the server:** the player lacks access to the block (ownership/sharing); the server sends the real value back.
 - **Net handler gets messages meant for the server and for the player:** on a hosting player both share one process; check `Syx.IsServer`.

@@ -18,6 +18,7 @@ The window dock file (`SyntrixGui.cs`) uses the same connection: it takes its en
 
 | Syntrix | API version | Dock files | New |
 |---|---|---|---|
+| 1.5.1 | 6 | `SyntrixApi.cs`; optional `SyntrixGui.cs` | terminal of programmable blocks no longer empty for joining players |
 | 1.5.0 | 6 | `SyntrixApi.cs`; optional `SyntrixGui.cs` | accounts, reputation gate for any block type, `RepPrice`, `PriceChanged`, world clock, HUD values, supply, AutoLCD |
 | 1.4.1 | 5 | `SyntrixApi.cs`; optional `SyntrixGui.cs` | F and K stay closed where a faction does not trade with the player |
 | 1.4.0 | 5 | `SyntrixApi.cs`; optional `SyntrixGui.cs` | reputation service (`Rep*`, `/syxrep`) |
@@ -26,7 +27,7 @@ The window dock file (`SyntrixGui.cs`) uses the same connection: it takes its en
 | 1.1.0 | 2 | `SyntrixApi.cs`; optional `SyntrixUi.cs`, `SyntrixUi.Controls.cs`, `SyntrixUi.Terminal.cs` | Rich HUD UI service |
 | 1.0.0 | 1 | `SyntrixApi.cs` | |
 
-Syntrix 1.5.0 accepts dock files of API version 1 to 6. A mod with an older dock file keeps working unchanged; copy the new file to use the new services.
+Syntrix 1.5.1 accepts dock files of API version 1 to 6. A mod with an older dock file keeps working unchanged; copy the new file to use the new services.
 
 ### The version rule
 
